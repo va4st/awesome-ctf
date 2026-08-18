@@ -1,0 +1,11 @@
+rank,group,country,brands,sales_million,yoy_pct,period,note
+1,Toyota,Япония,"Toyota, Lexus, Daihatsu, Hino",5.390484,-2.8,2026 Jan-Jun,
+2,Volkswagen,Германия,"VW, Audi, Škoda, Porsche и др.",4.125683,-6.3,2026 Jan-Jun,
+3,Hyundai,Южная Корея,"Hyundai, Kia, Genesis",3.579,0.0,2026 Jan-Jun,около нуля г/г
+4,Stellantis,Нидерланды,"Peugeot, Jeep, Fiat, Citroën, Ram",2.958,11.0,2026 Jan-Jun,
+5,General Motors,США,"Chevrolet, Buick, Cadillac, GMC",2.721,-8.9,2026 Jan-Jun,
+6,BYD,Китай,"BYD, Denza, Yangwang, Fang Cheng Bao",1.809,-15.7,2026 Jan-Jun,
+7,Honda,Япония,"Honda, Acura",1.679637,-3.3,2026 Jan-Jun,"мировое производство, не розница"
+8,Nissan,Япония,"Nissan, Infiniti",1.506,-6.7,2026 Jan-Jun,
+9,Geely,Китай,"Geely, Lynk & Co, Zeekr",1.423,1.0,2026 Jan-Jun,сводка без Volvo
+10,Chery,Китай,"Chery, Omoda, Jaecoo, Exeed",1.358,7.7,2026 Jan-Jun,

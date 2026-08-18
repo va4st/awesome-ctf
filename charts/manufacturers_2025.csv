@@ -1,0 +1,11 @@
+rank,group,country,brands,sales_million,yoy_pct,period,note
+1,Toyota,Япония,"Toyota, Lexus, Daihatsu, Hino",11.322575,4.65,2025 full year,
+2,Volkswagen,Германия,"VW, Audi, Škoda, Porsche, SEAT, CUPRA",8.983978,-0.51,2025 full year,
+3,Hyundai,Южная Корея,"Hyundai, Kia, Genesis",7.272453,0.6,2025 full year,
+4,General Motors,США,"Chevrolet, Buick, Cadillac, GMC",6.183928,3.03,2025 full year,
+5,Stellantis,Нидерланды,"Peugeot, Jeep, Fiat, Citroën, Opel, Ram",5.48,1.27,2025 full year,
+6,BYD,Китай,"BYD, Denza, Yangwang, Fang Cheng Bao",4.602436,7.72,2025 full year,
+7,SAIC,Китай,"Roewe, MG, IM, Wuling (СП)",4.5075,12.33,2025 full year,
+8,Ford,США,"Ford, Lincoln",4.4,-1.68,2025 full year,
+9,Geely,Китай,"Geely, Volvo, Zeekr, Lynk & Co",4.116321,26.03,2025 full year,
+10,Honda,Япония,"Honda, Acura",3.521905,-7.53,2025 full year,
