@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мировые продажи автомобилей — электро, гибриды, ДВС</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0f172a;
+      --line: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --ice: #64748b;
+      --hev: #22c55e;
+      --phev: #14b8a6;
+      --bev: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(1200px 600px at 10% -10%, #12203a 0%, var(--bg) 55%);
+      color: var(--text);
+    }
+    header { padding: 36px 24px 8px; max-width: 1200px; margin: 0 auto; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 3vw, 2.4rem); letter-spacing: -0.03em; }
+    .sub { color: var(--muted); max-width: 720px; line-height: 1.5; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 24px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .kpi b { display: block; font-size: 1.55rem; margin-top: 4px; }
+    .kpi span { color: var(--muted); font-size: 0.85rem; }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    main {
+      max-width: 1200px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+      display: grid;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px 18px 8px;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 1.05rem; }
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 16px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    canvas { width: 100% !important; }
+    footer {
+      max-width: 1200px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    a { color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Мировые продажи автомобилей</h1>
+    <p class="sub">Все новые легковые: обычные ДВС, полные гибриды, подключаемые гибриды и электромобили. Данные за 2025 год и динамика с 2010-го.</p>
+  </header>
+  <section class="kpis" id="kpis"></section>
+  <main>
+    <section class="card">
+      <h2>Продажи по типу силовой установки, млн шт.</h2>
+      <canvas id="stack" height="140"></canvas>
+    </section>
+    <div class="grid-2">
+      <section class="card">
+        <h2>Структура 2025</h2>
+        <canvas id="donut" height="220"></canvas>
+      </section>
+      <section class="card">
+        <h2>Доля рынка, %</h2>
+        <canvas id="share" height="220"></canvas>
+      </section>
+    </div>
+    <div class="grid-2">
+      <section class="card">
+        <h2>Крупнейшие рынки легковых авто, 2025</h2>
+        <canvas id="regions" height="220"></canvas>
+      </section>
+      <section class="card">
+        <h2>Все транспортные средства (OICA), 2025 — 99,8 млн</h2>
+        <canvas id="oica" height="220"></canvas>
+      </section>
+    </div>
+  </main>
+  <footer>
+    Легковые автомобили — Our World in Data / МЭА <em>Global EV Outlook 2026</em> (BEV и PHEV).
+    Полные гибриды (HEV без розетки) — оценка: МЭА для 2024 (FHEV+MHEV = 12,5 млн, из них мягкие гибриды 45%) и 4,43 млн HEV Toyota в 2025.
+    Мягкие гибриды (48 В) включены в ДВС — так считает МЭА.
+    OICA — все новые ТС, включая грузовики и автобусы.
+    Прогноз МЭА на 2026: около 23 млн электромобилей (BEV+PHEV), ~29% рынка.
+    Файлы: <a href="global-car-sales.png">PNG</a> · <a href="global_car_sales.csv">CSV</a>
+  </footer>
+  <script>
+    const D = {"years": [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], "ice": [60.68, 66.46, 68.18, 67.21, 72.52, 73.55, 78.63, 81.01, 79.57, 70.96, 61.15, 59.87, 52.4, 56.21, 58.93, 56.1], "hev": [1.4, 1.55, 1.7, 1.9, 2.15, 2.4, 2.7, 3.5, 3.8, 4.0, 3.6, 4.5, 5.4, 6.2, 6.9, 7.5], "phev": [0.0, 0.01, 0.06, 0.09, 0.13, 0.19, 0.31, 0.44, 0.65, 0.58, 0.98, 1.9, 2.9, 4.2, 6.5, 7.2], "bev": [0.01, 0.04, 0.06, 0.11, 0.2, 0.33, 0.47, 0.76, 1.4, 1.5, 2.0, 4.7, 7.3, 9.5, 11.0, 14.0], "total": [62.08, 68.06, 70.0, 69.31, 75.0, 76.47, 82.11, 85.71, 85.42, 77.04, 67.73, 70.97, 68.0, 76.11, 83.33, 84.8], "regions": [{"name": "Китай", "total": 25.09, "ev": 13.3}, {"name": "Европа", "total": 15.36, "ev": 4.3}, {"name": "США", "total": 15.3, "ev": 1.53}, {"name": "Индия", "total": 4.25, "ev": 0.17}, {"name": "Япония", "total": 3.4, "ev": 0.1}, {"name": "Прочие", "total": 21.4, "ev": 1.8}], "oica": [{"name": "Азия / Океания / Ближний Восток", "value": 55.02}, {"name": "Америка", "value": 24.86}, {"name": "Европа", "value": 18.63}, {"name": "Африка", "value": 1.29}], "y2025": {"total": 84.8, "ice": 56.1, "hev": 7.5, "phev": 7.2, "bev": 14.0}, "y2026e": {"total": 79.31, "ev": 23.0, "share": 29}};
+    const kpis = [
+      ["Всего легковых, 2025", D.y2025.total.toFixed(1).replace('.', ',') + " млн", "#e2e8f0"],
+      ["Электромобили (BEV)", D.y2025.bev.toFixed(1).replace('.', ',') + " млн", "#38bdf8"],
+      ["Гибриды PHEV + HEV", (D.y2025.phev + D.y2025.hev).toFixed(1).replace('.', ',') + " млн", "#22c55e"],
+      ["Обычные ДВС (+ MHEV)", D.y2025.ice.toFixed(1).replace('.', ',') + " млн", "#64748b"],
+    ];
+    document.getElementById("kpis").innerHTML = kpis.map(([l,v,c]) =>
+      `<div class="kpi"><span><i class="dot" style="background:${c}"></i>${l}</span><b>${v}</b></div>`
+    ).join("");
+
+    Chart.defaults.color = "#94a3b8";
+    Chart.defaults.borderColor = "#1e293b";
+    Chart.defaults.font.family = "Segoe UI, system-ui, sans-serif";
+
+    const stacked = {
+      labels: D.years,
+      datasets: [
+        { label: "ДВС + мягкие гибриды", data: D.ice, backgroundColor: "#64748b", stack: "a" },
+        { label: "Полные гибриды (HEV)", data: D.hev, backgroundColor: "#22c55e", stack: "a" },
+        { label: "Подключаемые гибриды (PHEV)", data: D.phev, backgroundColor: "#14b8a6", stack: "a" },
+        { label: "Электромобили (BEV)", data: D.bev, backgroundColor: "#38bdf8", stack: "a" },
+      ]
+    };
+    new Chart(document.getElementById("stack"), {
+      type: "bar",
+      data: stacked,
+      options: {
+        responsive: true,
+        plugins: { legend: { position: "bottom" } },
+        scales: { x: { stacked: true }, y: { stacked: true, title: { display: true, text: "млн шт." } } }
+      }
+    });
+
+    const y = D.y2025;
+    new Chart(document.getElementById("donut"), {
+      type: "doughnut",
+      data: {
+        labels: [
+          `ДВС + MHEV · ${y.ice.toFixed(1)} млн`,
+          `HEV · ${y.hev.toFixed(1)} млн`,
+          `PHEV · ${y.phev.toFixed(1)} млн`,
+          `BEV · ${y.bev.toFixed(1)} млн`,
+        ],
+        datasets: [{ data: [y.ice, y.hev, y.phev, y.bev], backgroundColor: ["#64748b","#22c55e","#14b8a6","#38bdf8"], borderWidth: 0 }]
+      },
+      options: { plugins: { legend: { position: "bottom" } }, cutout: "62%" }
+    });
+
+    const share = (arr) => arr.map((v, i) => +(100 * v / D.total[i]).toFixed(2));
+    new Chart(document.getElementById("share"), {
+      type: "line",
+      data: {
+        labels: D.years,
+        datasets: [
+          { label: "ДВС + MHEV", data: share(D.ice), borderColor: "#64748b", backgroundColor: "#64748b55", fill: true, tension: 0.25 },
+          { label: "HEV", data: share(D.hev), borderColor: "#22c55e", backgroundColor: "#22c55e55", fill: true, tension: 0.25 },
+          { label: "PHEV", data: share(D.phev), borderColor: "#14b8a6", backgroundColor: "#14b8a655", fill: true, tension: 0.25 },
+          { label: "BEV", data: share(D.bev), borderColor: "#38bdf8", backgroundColor: "#38bdf855", fill: true, tension: 0.25 },
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: "bottom" } },
+        scales: { y: { stacked: true, max: 100, ticks: { callback: v => v + "%" } } }
+      }
+    });
+
+    new Chart(document.getElementById("regions"), {
+      type: "bar",
+      data: {
+        labels: D.regions.map(r => r.name),
+        datasets: [
+          { label: "Не электро", data: D.regions.map(r => +(r.total - r.ev).toFixed(2)), backgroundColor: "#64748b" },
+          { label: "Электро (BEV+PHEV)", data: D.regions.map(r => r.ev), backgroundColor: "#38bdf8" },
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        plugins: { legend: { position: "bottom" } },
+        scales: { x: { stacked: true, title: { display: true, text: "млн шт." } }, y: { stacked: true } }
+      }
+    });
+
+    new Chart(document.getElementById("oica"), {
+      type: "bar",
+      data: {
+        labels: D.oica.map(r => r.name),
+        datasets: [{ label: "Продажи всех ТС", data: D.oica.map(r => r.value), backgroundColor: ["#38bdf8","#818cf8","#22d3ee","#34d399"] }]
+      },
+      options: { plugins: { legend: { display: false } }, scales: { y: { title: { display: true, text: "млн шт." } } } }
+    });
+  </script>
+</body>
+</html>

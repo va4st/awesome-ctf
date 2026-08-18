@@ -1,0 +1,18 @@
+year,total_million,ice_incl_mild_hybrid_million,full_hybrid_hev_million,plugin_hybrid_phev_million,battery_electric_bev_million,notes
+2010,62.083,60.676,1.4,0.0,0.007,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2011,68.056,66.457,1.55,0.009,0.04,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2012,70.0,68.181,1.7,0.06,0.059,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2013,69.31,67.209,1.9,0.091,0.11,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2014,75.0,72.52,2.15,0.13,0.2,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2015,76.471,73.551,2.4,0.19,0.33,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2016,82.105,78.625,2.7,0.31,0.47,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2017,85.714,81.014,3.5,0.44,0.76,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2018,85.417,79.567,3.8,0.65,1.4,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2019,77.037,70.957,4.0,0.58,1.5,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2020,67.727,61.147,3.6,0.98,2.0,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2021,70.968,59.868,4.5,1.9,4.7,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2022,68.0,52.4,5.4,2.9,7.3,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2023,76.111,56.211,6.2,4.2,9.5,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2024,83.333,58.933,6.9,6.5,11.0,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2025,84.8,56.1,7.5,7.2,14.0,FHEV estimate (IEA 2024 anchor; Toyota 2025)
+2026,79.31,48.31,8.0,7.6,15.4,IEA 2026e (H1 trends); EV 23M / 29% share
